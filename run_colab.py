@@ -406,6 +406,36 @@ def print_tracker_summary():
 # ── Immediate tracker sync to the repo (GitHub Actions only) ────────────────
 # Without this the CSV only reaches the repo after the whole run finishes.
 # With it, the CSV is committed + pushed right after every posted job.
+# ── Posted-jobs CSV for the Gmail add-on (same 22 columns as the Google Sheet) ──
+JOBS_CSV_FILE = "posted_jobs.csv"
+JOBS_CSV_MAX_ROWS = 500          # newest first; older rows drop off
+_URL_COLS = ("Application", "Company URL", "Company Logo", "Company Website", "Job URL")
+
+def append_job_csv(row, title, description, wp_url=""):
+    """Add one successfully posted job to the jobs CSV. Never raises."""
+    try:
+        rec = {c: sanitize_text(str(row.get(c, ""))) for c in APPSCRIPT_COLUMNS}
+        for c in _URL_COLS:
+            rec[c] = sanitize_text(str(row.get(c, "")), is_url=True)
+        rec["Job Title"] = title
+        rec["Job Description"] = description
+        if not rec["Date Posted"]:
+            rec["Date Posted"] = datetime.now().strftime("%Y-%m-%d")
+        new = pd.DataFrame([rec], columns=APPSCRIPT_COLUMNS)
+        if os.path.exists(JOBS_CSV_FILE):
+            old = pd.read_csv(JOBS_CSV_FILE, dtype=str, keep_default_na=False)
+            for c in APPSCRIPT_COLUMNS:
+                if c not in old.columns:
+                    old[c] = ""
+            df = pd.concat([new, old[APPSCRIPT_COLUMNS]], ignore_index=True)
+        else:
+            df = new
+        key = df["Job URL"].where(df["Job URL"] != "", df["Job Title"] + "|" + df["Company Name"])
+        df = df[~key.duplicated(keep="first")].head(JOBS_CSV_MAX_ROWS)
+        df.to_csv(JOBS_CSV_FILE, index=False, encoding="utf-8")
+    except Exception as e:
+        logger.warning(f"jobs CSV update failed: {e}")
+
 GIT_PUSH_TRACKER = os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
 
 def _git(*args, timeout: int = 60):
@@ -419,6 +449,8 @@ def push_tracker_now(message: str):
         _git("config", "user.name",  "github-actions[bot]")
         _git("config", "user.email", "github-actions[bot]@users.noreply.github.com")
         _git("add", PROCESSED_IDS_FILE)
+        if os.path.exists(JOBS_CSV_FILE):
+            _git("add", JOBS_CSV_FILE)
         if _git("diff", "--cached", "--quiet").returncode == 0:
             return  # nothing changed
         _git("commit", "-m", f"{message} [skip ci]")
@@ -1022,6 +1054,7 @@ def process_sheet():
             })
             posted_count += 1
             print(f" ✅ SUCCESS — WP ID={post_id} 🔗 {post_url}")
+            append_job_csv(row, new_title, new_desc, post_url)
             push_tracker_now(f"Tracker: posted {job_id}")
         else:
             mark_failed(job_id, "wp_post_failed")
