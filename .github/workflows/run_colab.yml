@@ -54,6 +54,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add processed_jobs_*.csv
+          git add posted_jobs.csv 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Update tracker CSV [skip ci]"
           git pull --rebase --autostash || true
           git push || true
@@ -63,5 +64,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: processed-jobs-tracker
-          path: processed_jobs_*.csv
+          path: |
+            processed_jobs_*.csv
+            posted_jobs.csv
           retention-days: 30
