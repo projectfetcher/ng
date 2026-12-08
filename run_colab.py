@@ -2,6 +2,25 @@
 # STEP 1 — Install dependencies
 # ════════════════════════════════════════════════════════════════════════════
 import subprocess, sys
+
+def application_contact(value):
+    """Accept an explicit web application link or employer email."""
+    from urllib.parse import unquote, urlsplit
+
+    value = str(value or "").strip()
+    if value.lower().startswith("mailto:"):
+        value = unquote(value[7:].split("?", 1)[0]).strip()
+    if re.fullmatch(r"[\w.!#$%&'*+/=?^`{|}~-]+@[\w.-]+\.[a-zA-Z]{2,}", value):
+        return value
+    try:
+        url = urlsplit(value)
+        if url.scheme in ("http", "https") and url.hostname and "." in url.hostname and not re.search(r"\s", value):
+            return value
+    except ValueError:
+        pass
+    return ""
+
+
 def pip(*pkgs):
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *pkgs])
 print("📦 Installing dependencies…")
@@ -72,7 +91,9 @@ MISTRAL_URL     = "https://api.mistral.ai/v1/chat/completions"
 SHEET_ID        = get_secret("SHEET_ID")
 SHEET_GID       = "0"
 _WP_BASE        = get_secret("WP_BASE_URL")
-WP_BASE         = _WP_BASE.rstrip("/")
+WP_BASE         = _WP_BASE.strip().rstrip("/")
+if not WP_BASE.endswith("/wp-json/wp/v2"):
+    WP_BASE += "/wp-json/wp/v2"
 WP_URL          = f"{WP_BASE}/job-listings"
 WP_COMPANY_URL  = f"{WP_BASE}/companies"
 WP_MEDIA_URL    = f"{WP_BASE}/media"
@@ -873,7 +894,7 @@ def save_job(row: pd.Series, title: str, description: str) -> tuple:
     raw_type    = sanitize_text(str(row.get("Job Type", "Full-time")))
     job_type_s  = normalise_job_type(raw_type)
     company     = sanitize_text(str(row.get("Company Name", "")))
-    application = sanitize_text(str(row.get("Application", "")), is_url=True)
+    application = application_contact(row.get("Application", ""))
     deadline    = sanitize_text(str(row.get("Deadline", "")))
     logo_url    = sanitize_text(str(row.get("Company Logo", "")), is_url=True)
     co_website  = sanitize_text(str(row.get("Company Website", "")), is_url=True)
@@ -891,8 +912,8 @@ def save_job(row: pd.Series, title: str, description: str) -> tuple:
     is_email = bool(re.match(
         r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", application))
     is_url_v = bool(re.match(r"^https?://[^\s]+$", application))
-    if not (is_email or is_url_v):
-        application = ""
+    if not application:
+        return None, None
     slug = re.sub(r"[^a-z0-9-]", "-", title.lower())[:80]
     try:
         r = requests.get(f"{WP_URL}?slug={slug}", headers=h, timeout=10, verify=False)
@@ -991,6 +1012,7 @@ def process_sheet():
     df_raw = fetch_sheet_as_df(SHEET_ID, SHEET_GID)
     df = map_columns(df_raw)
     print_column_mapping(df)
+    df.reindex(columns=APPSCRIPT_COLUMNS, fill_value="").to_csv("jobs.csv", index=False, encoding="utf-8")
     processed_ids, processed_urls = load_processed_ids()
     print(f"📋 {len(processed_ids)} jobs already in tracker.")
     print_tracker_summary()
@@ -1003,7 +1025,7 @@ def process_sheet():
         desc        = sanitize_text(str(row.get("Job Description", "")))
         company     = sanitize_text(str(row.get("Company Name", "")))
         job_url     = sanitize_text(str(row.get("Job URL", "")), is_url=True)
-        application = sanitize_text(str(row.get("Application", "")))
+        application = application_contact(row.get("Application", ""))
         job_id      = make_job_id(row, idx)
         print(f"\n{'═'*60}")
         print(f" Row {sheet_row}/{total+1} | Job ID: {job_id}")
@@ -1071,6 +1093,8 @@ def process_sheet():
     print(f" ❌ Failed  : {failed_count}")
     print(f"{'#'*60}")
     print_tracker_summary()
+    if failed_count and not posted_count:
+        raise SystemExit("All WordPress posting attempts failed")
 
 # ════════════════════════════════════════════════════════════════════════════
 # STEP 13 — Entry point
