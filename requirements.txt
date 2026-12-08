@@ -3,3 +3,4 @@ requests>=2.31.0
 sentence-transformers>=2.7.0
 language-tool-python==2.7.1
 nltk>=3.8.0
+beautifulsoup4>=4.12,<5
