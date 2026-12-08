@@ -1,4 +1,31 @@
 Job Title,Job Type,Job Qualifications,Job Experience,Job Location,Job Field,Date Posted,Deadline,Job Description,Application,Company URL,Company Name,Company Logo,Company Industry,Company Founded,Company Type,Company Website,Company Address,Company Details,Job URL,Estimated Deadline,Salary Range
+Credit Data Engineer,Full Time,BA/BSc/HND,5 - 7 years,Lagos,ICT / Computer,"Posted: Dec 8, 2026",Expires: 2027-03-07,"Job Summary
+
+The Concept Group is looking for a Credit Data Engineer to build and run the data infrastructure behind our credit risk modelling, analytics and portfolio monitoring. Your work gives analysts, modellers and decision engines clean, reliable data they can use.
+
+What you will do
+
+Design and maintain ETL/ELT pipelines that pull data from core banking, LOS, LMS, collections platforms and credit bureaus.
+
+Build and maintain credit data warehouses, data lakes and modelling-ready datasets for underwriting, scorecards, IFRS 9, PD, LGD and EAD.
+
+Put data quality checks, reconciliation routines, data dictionaries and lineage documentation in place.
+
+Integrate with external providers such as credit bureaus and KYC/AML APIs, and build APIs for real-time credit checks and scoring.
+
+Automate the datasets behind portfolio reporting and dashboards in Power BI or Tableau, and support audit and regulatory data requests.
+
+What you bring
+
+A degree in Computer Science, Data Engineering, Information Systems, Mathematics or a related field.
+
+5 to 7+ years in data engineering, ideally in financial services.
+
+Strong SQL plus Python or Scala, and experience with tools such as Airflow, dbt, Talend or NiFi.
+
+An understanding of credit risk data, including delinquency, scorecards, ECL and bureau data.
+
+Cloud (AWS, GCP, Azure), Kafka, or experience with core banking or fintech systems is a plus.",docs.google.com,,,,,,,,,,https://www.myjobmag.com/job/credit-data-engineer-the-concept-group-1,2027-03-07,"Above 1,000,000/month"
 "International Liaison Assistant, AO - Home Office International Operations",Full Time,BA/BSc/HND,,Lagos,Administration / Facilities,"Posted: Dec 8, 2026","Expires: Jan 4, 2027","Duration of Post: 12 months
 
 Grade: Administrative Officer (AO)
