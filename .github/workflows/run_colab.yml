@@ -65,6 +65,7 @@ jobs:
         with:
           name: processed-jobs-tracker
           path: |
+            jobs.csv
             processed_jobs_*.csv
             posted_jobs.csv
           retention-days: 30
