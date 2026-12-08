@@ -85,10 +85,10 @@ def get_secret(name: str, fallback: str = "") -> str:
     )
 
 # ── Load all secrets ──────────────────────────────────────────────────────
-MISTRAL_API_KEY = get_secret("MISTRAL_API_KEY")
+MISTRAL_API_KEY = os.environ.get("MISTRAL_API_KEY", "").strip()
 MISTRAL_MODEL   = "mistral-small-latest"
 MISTRAL_URL     = "https://api.mistral.ai/v1/chat/completions"
-SHEET_ID        = get_secret("SHEET_ID")
+SHEET_ID        = os.environ.get("SHEET_ID", "").strip()
 SHEET_GID       = "0"
 _WP_BASE        = get_secret("WP_BASE_URL")
 WP_BASE         = _WP_BASE.strip().rstrip("/")
@@ -1008,11 +1008,132 @@ def searchCompanyDetails(companyName: str) -> str:
 # ════════════════════════════════════════════════════════════════════════════
 # STEP 12 — Core processing
 # ════════════════════════════════════════════════════════════════════════════
+from urllib.parse import urljoin, urlsplit
+
+JOB_BOARD = "https://www.jobberman.com"
+
+
+def collect_board_urls(max_pages):
+    urls = {}
+    for page in range(1, (max_pages or 2) + 1):
+        listing_url = f"{JOB_BOARD}/jobs?page={page}"
+        soup = fetch_board_page(listing_url)
+        if not soup:
+            break
+        count = len(urls)
+        for anchor in soup.find_all("a", href=True):
+            link = urlsplit(urljoin(listing_url, anchor["href"]))
+            if link.netloc == urlsplit(JOB_BOARD).netloc and link.path.startswith("/listings/"):
+                urls.setdefault(JOB_BOARD + link.path, None)
+        if len(urls) == count:
+            break
+        time.sleep(1.5)
+    return list(urls)
+
+
+def scrape_board_job(url):
+    import json
+    from bs4 import BeautifulSoup
+
+    soup = fetch_board_page(url)
+    if not soup:
+        return None
+    entities = []
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(script.get_text())
+        except ValueError:
+            continue
+        if isinstance(data, dict):
+            entities.extend(data.get("@graph", [data]))
+        elif isinstance(data, list):
+            entities.extend(data)
+    entities = [entity for entity in entities if isinstance(entity, dict)]
+    by_id = {entity["@id"]: entity for entity in entities if entity.get("@id")}
+    job = next((entity for entity in entities if entity.get("@type") == "JobPosting"), {})
+    title = job.get("title", "")
+    description = BeautifulSoup(job.get("description") or "", "html.parser").get_text("\n", strip=True)
+    if not title or not description:
+        return None
+
+    organization = job.get("hiringOrganization") or {}
+    organization = by_id.get(organization.get("@id"), organization)
+    location = job.get("jobLocation") or {}
+    if isinstance(location, list):
+        location = next(iter(location), {})
+    address = location.get("address") or {}
+    education = job.get("educationRequirements") or {}
+    qualifications = job.get("qualifications") or ""
+    if isinstance(education, dict):
+        qualifications = education.get("credentialCategory") or qualifications
+    experience = job.get("experienceRequirements") or {}
+    if isinstance(experience, dict):
+        months = experience.get("monthsOfExperience")
+        experience = f"{months} months" if months is not None else ""
+    employment = job.get("employmentType") or ""
+    if isinstance(employment, list):
+        employment = ", ".join(employment)
+    logo = organization.get("logo") or ""
+    if isinstance(logo, dict):
+        logo = logo.get("url") or logo.get("contentUrl") or ""
+    return {
+        "job_title": title,
+        "job_type": employment.replace("_", " ").title(),
+        "qualifications": qualifications,
+        "experience": experience,
+        "location": address.get("addressLocality") or address.get("addressRegion") or 'Nigeria',
+        "field": job.get("occupationalCategory") or "",
+        "date_posted": (job.get("datePosted") or "")[:10],
+        "deadline": (job.get("validThrough") or "")[:10],
+        "job_description": description,
+        "application": url,
+        "company_name": organization.get("name") or "",
+        "company_logo": logo,
+        "industry": job.get("industry") or "",
+        "job_url": url,
+    }
+
+
+def fetch_board_page(url):
+    from bs4 import BeautifulSoup
+
+    try:
+        response = requests.get(url, timeout=20)
+        response.raise_for_status()
+    except requests.RequestException as error:
+        logger.warning("Job board request failed for %s: %s", url, error)
+        return None
+    return BeautifulSoup(response.text, "html.parser")
+
+
 def process_sheet():
-    df_raw = fetch_sheet_as_df(SHEET_ID, SHEET_GID)
-    df = map_columns(df_raw)
-    print_column_mapping(df)
-    df.reindex(columns=APPSCRIPT_COLUMNS, fill_value="").to_csv("jobs.csv", index=False, encoding="utf-8")
+    inputs = []
+    if SHEET_ID:
+        try:
+            sheet = map_columns(fetch_sheet_as_df(SHEET_ID, SHEET_GID))
+            print_column_mapping(sheet)
+            inputs.append(sheet)
+        except Exception as error:
+            logger.warning("Google Sheet source failed: %s", error)
+
+    processed_ids, processed_urls = load_processed_ids()
+    board_rows = []
+    for url in collect_board_urls(max_pages=1):
+        if url in processed_urls:
+            continue
+        try:
+            job = scrape_board_job(url)
+            if job:
+                board_rows.append([job.get(key, "") for key in ['job_title', 'job_type', 'qualifications', 'experience', 'location', 'field', 'date_posted', 'deadline', 'job_description', 'application', 'company_url', 'company_name', 'company_logo', 'industry', 'founded', 'company_type', 'website', 'address', 'company_details', 'job_url', 'estimated_deadline', 'salary_range']])
+        except (AttributeError, TypeError, ValueError) as error:
+            logger.warning("Unexpected vacancy data from %s: %s", url, error)
+        time.sleep(1.5)
+
+    inputs.append(pd.DataFrame(board_rows, columns=APPSCRIPT_COLUMNS))
+    df = pd.concat(inputs, ignore_index=True).reindex(columns=APPSCRIPT_COLUMNS).fillna("")
+    df.to_csv("jobs.csv", index=False, encoding="utf-8")
+    if df.empty:
+        logger.info("No new vacancies were available from either source.")
     processed_ids, processed_urls = load_processed_ids()
     print(f"📋 {len(processed_ids)} jobs already in tracker.")
     print_tracker_summary()
@@ -1063,9 +1184,15 @@ def process_sheet():
             save_company(company_data)
             processed_companies.add(company)
         print(f"\n ✍️  Paraphrasing with Mistral…")
-        new_title = paraphrase_title(title)
-        new_desc  = paraphrase_description(desc)
+        new_title = paraphrase_title(title) if MISTRAL_API_KEY else title
+        new_desc  = paraphrase_description(desc) if MISTRAL_API_KEY else desc
         mark_paraphrased(job_id)
+        from html import escape
+
+        is_email = not application.startswith(("http://", "https://"))
+        target = f"mailto:{application}" if is_email else application
+        label = "Email your application" if is_email else "Open the application page"
+        new_desc += f'<p><strong>How to apply</strong><br><a href="{escape(target, quote=True)}">{label}</a></p>'
         print(f"\n 📤 Posting to WordPress…")
         post_id, post_url = save_job(row, new_title, new_desc)
         if post_id:
