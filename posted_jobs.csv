@@ -1,4 +1,41 @@
 Job Title,Job Type,Job Qualifications,Job Experience,Job Location,Job Field,Date Posted,Deadline,Job Description,Application,Company URL,Company Name,Company Logo,Company Industry,Company Founded,Company Type,Company Website,Company Address,Company Details,Job URL,Estimated Deadline,Salary Range
+Senior DevOps Engineer,"Full Time , Hybrid",BA/BSc/HND,6 - 10 years,Lagos,ICT / Computer,"Posted: Dec 9, 2026",Expires: 2027-03-08,"Key Responsibilities
+
+Design, provision and operate AWS and DigitalOcean environments using Terraform
+
+Build and secure CI/CD pipelines with automated tests, scans, approvals and rollback
+
+Manage cloud networks, access controls, secrets and certificates
+
+Build dashboards and alerts for payment availability, latency and errors
+
+Lead incident response and post-incident reviews, and join the on-call rotation
+
+Own backups, disaster recovery and failover testing
+
+Manage cloud cost, capacity and performance
+
+Support audit and compliance, including PCI DSS where in scope
+
+Requirements
+
+6+ years in DevOps, SRE, platform or cloud infrastructure
+
+Strong AWS production experience and hands-on DigitalOcean experience
+
+Production Terraform, Ansible (or equivalent), and Bash or Python
+
+CI/CD experience with GitHub Actions, GitLab, Jenkins or CircleCI
+
+Hands-on Docker and Kubernetes
+
+Monitoring experience with CloudWatch, Prometheus, Grafana or ELK
+
+Experience with PostgreSQL or MySQL, Redis and message queues
+
+Fintech or payments experience is an advantage
+
+Interested and qualified candidates should forward their CV to: hire@mytroven.com using the position as subject of email.<p><strong>How to apply</strong><br><a href=""mailto:hire@mytroven.com"">Email your application</a></p>",hire@mytroven.com,,,,,,,,,,https://www.myjobmag.com/job/senior-devops-engineer-troven-solution-services-ltd,2027-03-08,"500,000 - 750,000/month"
 Cybersecurity Lead,"Full Time , Hybrid",BA/BSc/HND,5 - 10 years,Lagos,Security / Intelligence,"Posted: Dec 9, 2026",Expires: 2027-03-08,"Key Responsibilities
 
 Review payment flows, APIs and partner integrations before release
