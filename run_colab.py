@@ -492,6 +492,8 @@ def push_tracker_now(message: str):
 # STEP 8 — Mistral API
 # ════════════════════════════════════════════════════════════════════════════
 def mistral_generate(prompt: str, max_tokens: int = 400, temperature: float = 0.7) -> str:
+    if getattr(mistral_generate, "unavailable", False):
+        return ""
     try:
         response = requests.post(
             MISTRAL_URL,
@@ -507,6 +509,8 @@ def mistral_generate(prompt: str, max_tokens: int = 400, temperature: float = 0.
             },
             timeout=30,
         )
+        if response.status_code in (401, 402, 403, 429):
+            mistral_generate.unavailable = True
         response.raise_for_status()
         return response.json()["choices"][0]["message"]["content"].strip()
     except Exception as e:
@@ -965,6 +969,9 @@ def save_job(row: pd.Series, title: str, description: str) -> tuple:
                               timeout=20, verify=False)
             r.raise_for_status()
             post = r.json()
+            if not post.get("id") or post.get("status") != "publish":
+                logger.error("WordPress did not confirm publication")
+                return None, None
             logger.info(f"✅ Job posted: '{title}' → WP ID {post.get('id')}")
             return post.get("id"), post.get("link")
         except Exception as e:
@@ -1107,6 +1114,45 @@ def fetch_board_page(url):
     return BeautifulSoup(response.text, "html.parser")
 
 
+def vacancy_date(value):
+    """Parse ISO, Ghana day-first dates and named months without guessing a year."""
+    value = str(value or "").strip()
+    if not re.search(r"\b\d{4}\b", value):
+        return None
+    value = re.sub(r"(?<=\d)(st|nd|rd|th)\b", "", value, flags=re.I)
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+    except ValueError:
+        pass
+    value = " ".join(value.replace(",", " ").split())
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y/%m/%d", "%d %B %Y", "%B %d %Y",
+                "%d %b %Y", "%b %d %Y", "%m/%d/%Y"):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def current_vacancies(df, today):
+    """Keep original row indices for tracking and prioritize fresh sources."""
+    accepted = {}
+    for i, row in df.iterrows():
+        posted = vacancy_date(row["Date Posted"])
+        raw = str(row["Deadline"]).strip() or str(row["Estimated Deadline"]).strip()
+        end = vacancy_date(raw)
+        if raw and (not end or end < today):
+            continue
+        if posted and posted > today:
+            continue
+        if not end and (not posted or (today - posted).days > 30):
+            continue
+        df.at[i, "Deadline"] = end.isoformat() if end else ""
+        accepted[i] = posted or datetime.min.date()
+    print(f"Freshness check: {len(accepted)} eligible, {len(df)-len(accepted)} expired or unverified")
+    return df.loc[sorted(accepted, key=accepted.get, reverse=True)]
+
+
 def process_sheet():
     inputs = []
     if SHEET_ID:
@@ -1132,6 +1178,7 @@ def process_sheet():
 
     inputs.append(pd.DataFrame(board_rows, columns=APPSCRIPT_COLUMNS))
     df = pd.concat(inputs, ignore_index=True).reindex(columns=APPSCRIPT_COLUMNS).fillna("")
+    df = current_vacancies(df, datetime.utcnow().date())
     df.to_csv("jobs.csv", index=False, encoding="utf-8")
     if df.empty:
         logger.info("No new vacancies were available from either source.")
