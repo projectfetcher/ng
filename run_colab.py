@@ -918,21 +918,35 @@ def save_job(row: pd.Series, title: str, description: str) -> tuple:
         r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", application))
     is_url_v = bool(re.match(r"^https?://[^\s]+$", application))
     if not application:
-        return None, None
-    slug = re.sub(r"[^a-z0-9-]", "-", title.lower())[:80]
+        return None, None, False
+    # Different employers often advertise the same title. Match the source instead.
+    source = job_url or "|".join((company, location, title, application, deadline))
+    key = hashlib.sha256(source.encode("utf-8")).hexdigest()[:16]
+    legacy = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:80]
+    slug = f"{legacy or 'job'}-{key}"
     try:
-        r = requests.get(f"{WP_URL}?slug={slug}", headers=h, timeout=10, verify=False)
+        r = requests.get(WP_URL, params={"slug": ",".join(filter(None, (slug, legacy)))},
+                         headers=h, auth=(WP_USERNAME, WP_APP_PASSWORD), timeout=15)
+        r.raise_for_status()
         posts = r.json()
-        if isinstance(posts, list) and posts:
-            logger.info(f"⏭ Job already on WP: {title}")
-            return posts[0]["id"], posts[0].get("link")
-    except Exception:
-        pass
+        if not isinstance(posts, list):
+            raise ValueError("Invalid WordPress listing response")
+        for post in posts:
+            if post.get("status") != "publish" or not post.get("id"):
+                continue
+            meta = post.get("meta") or {}
+            old_url = meta.get("_job_source_url") if isinstance(meta, dict) else None
+            if post.get("slug") == slug or (job_url and old_url == job_url):
+                return post["id"], post.get("link"), False
+    except (requests.RequestException, ValueError) as error:
+        logger.error("Could not verify duplicate status: %s", error)
+        return None, None, False
     attachment_id   = upload_logo(logo_url)
     region_term_id  = get_or_create_term(f"{WP_BASE}/job_listing_region", location)
     job_type_term_id = get_or_create_term(f"{WP_BASE}/job_listing_type",
                                            job_type_s.replace("-", " ").title())
     payload = {
+        "slug": slug,
         "title": title,
         "content": description,
         "status": "publish",
@@ -971,14 +985,14 @@ def save_job(row: pd.Series, title: str, description: str) -> tuple:
             post = r.json()
             if not post.get("id") or post.get("status") != "publish":
                 logger.error("WordPress did not confirm publication")
-                return None, None
+                return None, None, False
             logger.info(f"✅ Job posted: '{title}' → WP ID {post.get('id')}")
-            return post.get("id"), post.get("link")
+            return post.get("id"), post.get("link"), True
         except Exception as e:
             logger.error(f"Job post attempt {attempt+1} failed: {e}")
             if attempt < 2:
                 time.sleep(2 ** attempt)
-    return None, None
+    return None, None, False
 
 # ════════════════════════════════════════════════════════════════════════════
 # STEP 11 — Company details fallback — Google then LinkedIn
@@ -1242,15 +1256,19 @@ def process_sheet():
         label = "Email your application" if is_email else "Open the application page"
         new_desc += f'<p><strong>How to apply</strong><br><a href="{escape(target, quote=True)}">{label}</a></p>'
         print(f"\n 📤 Posting to WordPress…")
-        post_id, post_url = save_job(row, new_title, new_desc)
+        post_id, post_url, created = save_job(row, new_title, new_desc)
         if post_id:
             mark_posted(job_id, post_id, post_url or "", {
                 "description": new_desc,
                 "location":    sanitize_text(str(row.get("Job Location", ""))),
                 "job_type":    sanitize_text(str(row.get("Job Type", ""))),
             })
-            posted_count += 1
-            print(f" ✅ SUCCESS — WP ID={post_id} 🔗 {post_url}")
+            if created:
+                posted_count += 1
+                print(f" ✅ SUCCESS — WP ID={post_id} 🔗 {post_url}")
+            else:
+                skipped_count += 1
+                print(f"Existing WordPress vacancy: {post_id}")
             append_job_csv(row, new_title, new_desc, post_url)
             push_tracker_now(f"Tracker: posted {job_id}")
         else:
