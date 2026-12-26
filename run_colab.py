@@ -897,7 +897,7 @@ def save_job(row: pd.Series, title: str, description: str) -> tuple:
         get_or_create_term(f"{WP_BASE}/job_listing_type", jt_label)
     location    = sanitize_text(str(row.get("Job Location", COUNTRY_NAME)))
     raw_type    = sanitize_text(str(row.get("Job Type", "Full-time")))
-    job_type_s  = normalise_job_type(raw_type)
+    job_type_s  = normalise_job_type(raw_type) if raw_type else ""
     company     = sanitize_text(str(row.get("Company Name", "")))
     application = application_contact(row.get("Application", ""))
     deadline    = sanitize_text(str(row.get("Deadline", "")))
@@ -944,7 +944,7 @@ def save_job(row: pd.Series, title: str, description: str) -> tuple:
     attachment_id   = upload_logo(logo_url)
     region_term_id  = get_or_create_term(f"{WP_BASE}/job_listing_region", location)
     job_type_term_id = get_or_create_term(f"{WP_BASE}/job_listing_type",
-                                           job_type_s.replace("-", " ").title())
+                                           job_type_s.replace("-", " ").title()) if job_type_s else None
     payload = {
         "slug": slug,
         "title": title,
@@ -1129,8 +1129,10 @@ def fetch_board_page(url):
 
 
 def vacancy_date(value):
-    """Parse ISO, Ghana day-first dates and named months without guessing a year."""
+    """Accept bare dates and the labels used by MyJobMag exports."""
     value = str(value or "").strip()
+    value = re.sub(r"^(?:date posted|posted(?: on)?|expires|deadline|closing date)\s*:\s*",
+                   "", value, count=1, flags=re.I)
     if not re.search(r"\b\d{4}\b", value):
         return None
     value = re.sub(r"(?<=\d)(st|nd|rd|th)\b", "", value, flags=re.I)
@@ -1192,10 +1194,20 @@ def process_sheet():
 
     inputs.append(pd.DataFrame(board_rows, columns=APPSCRIPT_COLUMNS))
     df = pd.concat(inputs, ignore_index=True).reindex(columns=APPSCRIPT_COLUMNS).fillna("")
-    df = current_vacancies(df, datetime.utcnow().date())
+    from employer_boards import employer_jobs
+    today = datetime.utcnow().date()
+    df = current_vacancies(df, today)
+    extra = employer_jobs("Nigeria", today, requests.get, processed_urls,
+                          df.to_dict("records"))
+    if extra:
+        # Preserve the original sheet indices for the tracker.
+        additions = pd.DataFrame(extra, columns=APPSCRIPT_COLUMNS).fillna("")
+        start = max(df.index, default=-1) + 1
+        additions.index = range(start, start + len(additions))
+        df = current_vacancies(pd.concat([df, additions]), today)
     df.to_csv("jobs.csv", index=False, encoding="utf-8")
     if df.empty:
-        logger.info("No new vacancies were available from either source.")
+        logger.info("No eligible vacancies were available from any source.")
     processed_ids, processed_urls = load_processed_ids()
     print(f"📋 {len(processed_ids)} jobs already in tracker.")
     print_tracker_summary()
@@ -1203,6 +1215,9 @@ def process_sheet():
     total = len(df)
     posted_count = skipped_count = failed_count = 0
     for idx, row in df.iterrows():
+        if posted_count + failed_count >= 40:
+            print("Batch limit reached. Remaining jobs will be checked next run.")
+            break
         sheet_row   = idx + 2
         title       = sanitize_text(str(row.get("Job Title", "")))
         desc        = sanitize_text(str(row.get("Job Description", "")))
