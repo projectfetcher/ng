@@ -1,4 +1,115 @@
 Job Title,Job Type,Job Qualifications,Job Experience,Job Location,Job Field,Date Posted,Deadline,Job Description,Application,Company URL,Company Name,Company Logo,Company Industry,Company Founded,Company Type,Company Website,Company Address,Company Details,Job URL,Estimated Deadline,Salary Range
+Lead Security Engineer,Full Time,,,"Lagos, Nigeria",,2026-12-16,,"[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/5ac97b31-49cd-4012-8bb0-5caf15e33c69/B25.png]
+
+Be the first hire. Build M-KOPA's Security Engineering team from scratch.
+
+We're setting up a Security Engineering team in 2027, and we need a hands-on lead to build it. Today, the people who write policy and answer auditors also do the security engineering. This team builds controls as code, so they're built once and stay fixed.
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/98cde4bc-fa0a-4874-a12e-0db70c8c4abf/image.png]
+
+The Impact
+
+Your detections, guardrails and code will directly protect the systems that put smartphones and e-motorbikes into the hands of Every Day Earners across Africa. We've already helped over 10 million customers access more than $2 billion in credit, and every payment and loan runs on the platform you'll secure. It's your chance to protect something that's literally transforming lives across an entire continent
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/98cde4bc-fa0a-4874-a12e-0db70c8c4abf/image.png]
+
+Why this role
+
+Build it your way: You're the first hire. You pick the team, decide how things get built and see your work go live quickly, without layers of process.
+
+Hands-on: Roughly 80% hands-on, 20% leading. You'll still write much of the detections, policy and code yourself.
+
+A team of five by end of 2027: You'll hire two security engineers, and two engineers from elsewhere in Security will move across.
+
+Real scale: Hundreds of microservices on Azure, handling payments and loans across five markets.
+
+Recognised growth: Named by TIME 100 as one of the world's most influential companies, and one of the Financial Times' fastest-growing in Africa for five years running.
+
+What you'll do
+
+Your first job is giving M-KOPA its own detection and alerting. We run Microsoft Sentinel and already have a library of detection rules written as code. The work is getting our production and finance systems connected, putting the rules live, tuning them and owning the alerts.
+
+- Own detection: connect log sources across Azure, our databases and the SaaS tools we run on. Write and tune KQL detections as code, and decide with leadership what stays with our managed SOC provider and how we cover nights and weekends
+
+- Build Azure guardrails as code with Azure Policy, Defender for Cloud and Key Vault, and close the gaps they find
+
+- Build identity as code in Entra ID: Conditional Access, privileged access, service accounts and workload identities
+
+- Automate secrets and audit evidence: find secrets in code and pipelines and rotate them automatically, and generate ISO 27001 and external audit evidence instead of assembling it by hand
+
+- Lead the platform side of our cryptography work: move what we run in Azure to the strongest cryptography it supports
+
+- Act as technical lead in security incidents
+
+You'll work closely with Cloud Infrastructure, the engineering teams and our managed SOC provider.
+
+What you need
+
+- 8+ years in security or platform engineering, with at least 2 of those leading engineers
+
+- Deep Azure: subscriptions and management groups, networking, Key Vault, AKS, Azure SQL and storage, Azure Policy and Defender for Cloud
+
+- Detection engineering in Sentinel or a similar SIEM: KQL, data connectors, analytics rules, tuning and MITRE ATT&CK mapping
+
+- Entra ID: Conditional Access, Privileged Identity Management and workload identities
+
+- Terraform or Bicep, CI/CD in Azure DevOps or GitHub Actions, and Python or PowerShell
+
+- Cloud incident response
+
+- The ability to explain technical risk clearly to auditors, leaders and engineers
+
+- A degree in computer science or similar, or equivalent experience. SC-200, AZ-500 or SC-100 are useful but not required
+
+Nice to have: Defender XDR, Elastic or another SIEM alongside Sentinel; fintech or payments; working with external auditors; using AI tools to move faster on detection and automation work.
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/86f7fe83-cdac-44e5-95f4-5cfc1d36c035/image.png]
+
+Location & benefits
+
+- Fully remote within UTC -1 to UTC +3, working with teams across the UK, Europe and Africa
+
+- No on-call responsibilities
+
+- Professional development programmes and coaching partnerships
+
+- Family-friendly policies and flexible working arrangements
+
+- Well-being support and career growth opportunities
+
+Our impact
+
+2.5 million first-time smartphone users connected
+
+70% of customers use their M-KOPA product to generate income, supported by 35,000 agents
+
+More than 2 million tonnes of CO avoided
+
+Ready to build security that protects real-world financial inclusion, and shape a new function from day one? Apply now!
+
+WHY M-KOPA?
+
+At M-KOPA, we empower our people to own their careers through diverse development programs, coaching partnerships, and on-the-job training. We support individual journeys with family-friendly policies, prioritize well-being, and embrace flexibility.
+
+Join us in shaping the future of M-KOPA as we grow together. Explore more at m-kopa.com http://m-kopa.com.
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/369018b8-cf9c-49c7-95f1-1d414482ba57/B13.png]
+
+Recognized four times by the Financial Times as one Africa's fastest growing companies (2022, 2023, 2024, 2025 and 2026), named on CNBC's World’s Top Fintech Companies 2025 & 2026 and by TIME100 Most influential companies in the world 2023 and 2024 , we've served over 10 million customers, unlocking $2 billion in cumulative credit for the everyday earners across Africa, in addition to over 10,000 e-bikes financed in Kenya.
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/481f6724-8375-4f39-b514-fbe00b8fc3b5/B13.png]
+
+Important Notice
+
+M-KOPA is an equal opportunity and affirmative action employer committed to assembling a diverse, broadly trained staff. Women, minorities, and people with disabilities are strongly encouraged to apply.
+
+M-KOPA explicitly prohibits the use of Forced or Child Labour and respects the rights of its employees to agree to terms and conditions of employment voluntarily, without coercion, and freely terminate their employment on appropriate notice. M-KOPA shall ensure that its Employees are of legal working age and shall comply with local laws for youth employment or student work, such as internships or apprenticeships.
+
+M-KOPA does not collect/charge any money as a pre-employment or post-employment requirement. This means that we never ask for ‘recruitment fees’, ‘processing fees’, ‘interview fees’, or any other kind of money in exchange for offer letters or interviews at any time during the hiring process.
+
+Applications for this position will be reviewed on a rolling basis. Shortlisting and interviews will take place at any stage during the recruitment process. We reserve the right to close the vacancy early if a suitable candidate is selected before the advertised closing date.
+
+If your application is successful M-KOPA undertakes pre-employment background checks as part of its recruitment process, these include; criminal records, identification verification, academic qualifications, employment dates and employer references.<p><strong>How to apply</strong><br><a href=""https://jobs.ashbyhq.com/M-KOPA/b363ffb3-3635-461c-9bb0-e7ab663d15e2/application"">Open the application page</a></p>",https://jobs.ashbyhq.com/M-KOPA/b363ffb3-3635-461c-9bb0-e7ab663d15e2/application,,M-KOPA,,,,,,,,https://jobs.ashbyhq.com/M-KOPA/b363ffb3-3635-461c-9bb0-e7ab663d15e2,,
 Sales Executive - Nsukka,Full Time,,,Nigeria,,2026-12-16,,"[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/5ac97b31-49cd-4012-8bb0-5caf15e33c69/B25.png]
 
 WE ARE LOOKING FOR A SALES EXECUTIVE - NSUKKA, ENUGU STATE TO JOIN OUR SALES TEAM AS WE SCALE UP AND DRIVE DIGITAL AND FINANCIAL INCLUSION ACROSS OUR MARKETS.
@@ -27847,44 +27958,3 @@ Practical knowledge of industrial motor controls, pump drives, generators, VFDs,
 Good understanding of electrical safety standards and procedures.
 
 Interested and qualified candidates should forward their CV to: njzcinternational@gmail.com using the position as subject of email.<p><strong>How to apply</strong><br><a href=""mailto:njzcinternational@gmail.com"">Email your application</a></p>",njzcinternational@gmail.com,,,,,,,,,,https://www.myjobmag.com/job/electrical-engineer-sinoma-njzc-international-construction-ltd,2027-03-14,
-Civil Engineer,"Full Time , Onsite","BA/BSc/HND , Professional Certificate",3 - 5 years,Lagos,"Construction and Site Engineering , Engineering / Technical","Posted: Dec 15, 2026",Expires: 2027-03-14,"Job Summary:
-
-The role is responsible for leading and reviewing civil engineering designs, ensuring the technical integrity of engineering deliverables, overseeing construction and installation activities, and ensuring that civil engineering works are executed in accordance with approved designs, contractual requirements, applicable codes and standards.
-
-Responsibilities:
-
-Reviews and validates engineering calculations, design assumptions, construction methodologies, and technical solutions to ensure structural integrity, functionality, constructability, and compliance with project requirements.
-
-Establishes and reviews design criteria, technical specifications and engineering standards in line with applicable Nigerian and international codes, contractual obligations and industry best practices.
-
-Evaluates engineering alternatives and recommends technically robust, safe and cost-effective solutions that optimize project delivery and lifecycle performance.
-
-Reviews and coordinates civil engineering deliverables prepared by internal teams, consultants and specialist subcontractors.
-
-Provides authoritative technical advice on complex civil and structural engineering matters and recommends appropriate resolutions to design and construction challenges.
-
-Ensures effective integration of civil engineering deliverables with mechanical, electrical, piping, instrumentation and other relevant engineering disciplines.
-
-Ensures that civil engineering designs and construction activities comply with applicable Nigerian legislation, regulatory requirements, contractual specifications and relevant international standards.
-
-Provides technical input into project quality plans, inspection and test plans, quality control procedures and engineering assurance processes.
-
-Reviews civil engineering inspection records, material test results, concrete test reports, survey data and other quality documentation for compliance with specified requirements.
-
-Identifies engineering non-conformities and oversees the development, implementation and verification of appropriate corrective and preventive actions.
-
-Ensures that safety considerations are incorporated into design reviews, construction methodologies and engineering decisions.
-
-Requirements:
-
-Bachelor's degree (B.Eng. or B.Sc.) in Civil Engineering or Structural Engineering from a recognized institution.
-
-A postgraduate qualification in Structural Engineering, Geotechnical Engineering, Project Management or a related discipline is an advantage.
-
-Registration with the Council for the Regulation of Engineering in Nigeria (COREN) is an added advantage.
-
-Membership of the Nigerian Society of Engineers (NSE) is required.
-
-Relevant professional certifications in project management, construction management, contract administration, or specialized engineering disciplines are advantageous.
-
-Interested and qualified candidates should forward their CV to: njzcinternational@gmail.com using the position as subject of email.<p><strong>How to apply</strong><br><a href=""mailto:njzcinternational@gmail.com"">Email your application</a></p>",njzcinternational@gmail.com,,,,,,,,,,https://www.myjobmag.com/job/civil-engineer-sinoma-njzc-international-construction-ltd,2027-03-14,
