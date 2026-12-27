@@ -1,4 +1,117 @@
 Job Title,Job Type,Job Qualifications,Job Experience,Job Location,Job Field,Date Posted,Deadline,Job Description,Application,Company URL,Company Name,Company Logo,Company Industry,Company Founded,Company Type,Company Website,Company Address,Company Details,Job URL,Estimated Deadline,Salary Range
+Product Security Lead,Full Time,,,"Lagos, Nigeria",,2026-12-16,,"[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/5ac97b31-49cd-4012-8bb0-5caf15e33c69/B25.png]
+
+Own the security of every phone M-KOPA finances, from the chip to the app.
+
+Most M-KOPA customers pay for their smartphone a little at a time. A payment lock on the phone makes that credit possible, so the security of the phone is the security of the loan book. Our Product Security team has already found serious flaws in chip vendor code before anyone outside M-KOPA did. We need a hands-on technical lead to take it further.
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/98cde4bc-fa0a-4874-a12e-0db70c8c4abf/image.png]
+
+The Impact
+
+Your research and fixes will directly protect the smartphones that put Every Day Earners across Africa online and make their credit possible. We've already helped over 10 million customers access more than $2 billion in credit, and the payment lock on each phone is what makes that credit work. It's your chance to protect something that's literally transforming lives across an entire continent
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/98cde4bc-fa0a-4874-a12e-0db70c8c4abf/image.png]
+
+Why this role
+
+Real security research, measurable results: every flaw you find and fix protects the loan book.
+
+Findings get fixed: we own more of the device stack than most companies, including our own locking software, so fixes don't sit in a report.
+
+Cutting-edge tooling: the team runs its own AI models for firmware research and works with top external red teams.
+
+Recognised growth: named by TIME 100 as one of the world's most influential companies, and one of the Financial Times' fastest-growing in Africa for five years running.
+
+Remote and technical first. You'll still be reading boot chain code and arguing with chip vendors, while also guiding the team.
+
+What you'll do
+
+You'll own device security end to end and lead the Product Security team, a group of five engineers across application security and threat intelligence. You'll report to the Director of Security.
+
+- Secure every model in the fleet: secure boot, verified boot, anti-rollback, the lock agent, over-the-air updates and code signing
+
+- Run our response when vendors disclose flaws: work out which affect our phones, decide what matters most, get fixes built by our ODMs and shipped through our own update channel, and track how many phones actually have them
+
+- Work directly with chip makers, ODMs and device-locking vendors on fixes, disclosure and security requirements for new devices
+
+- Run independent testing of every new device before it reaches volume, with external red teams, and act on what they find
+
+- Lead the device side of our cryptography work: move to stronger and post-quantum signatures where we hold the keys, and push vendors where we don't
+
+- Take apart street unlocking tools when they appear, find the flaw they use, and work with Fraud and Credit to size the exposure
+
+- Use AI properly in security research, including fuzzing, variant hunting and reviewing fixes before they ship
+
+- Hire, coach and grow the team, and explain device risk to the executive team and risk committees in plain terms
+
+What you need
+
+- 8+ years in mobile, embedded or hardware security, with at least 2 of those leading engineers
+
+- Deep Android platform security: AOSP, the kernel, SELinux, verified boot and the TEE
+
+- Boot chains on MediaTek, Unisoc or Qualcomm chipsets, including preloaders, bootloaders and download modes
+
+- Hardware work: UART and JTAG, debug interfaces, fault injection and reading a board
+
+- Firmware reverse engineering with tools like Ghidra or IDA, and building fuzzers for code that parses untrusted input
+
+- Applied cryptography: signatures, key management, HSMs, and a working view of what post-quantum migration means for devices
+
+- Coordinated disclosure and remediation with OEMs, ODMs and chip vendors
+
+- Clear explanations of technical risk to non-technical leaders
+
+- A degree in computer science, electronic engineering or similar, or equivalent experience. Published research, CVEs and conference talks count for more than certificates
+
+Nice to have: device financing, payment locks, MDM or Android Enterprise; mass-market phones in emerging markets, where updates are hard to land; AI-assisted vulnerability research.
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/86f7fe83-cdac-44e5-95f4-5cfc1d36c035/image.png]
+
+Location & benefits
+
+- Fully remote within UTC -1 to UTC +3, working with teams across the UK, Europe and Africa
+
+- Professional development programmes and coaching partnerships
+
+- Family-friendly policies and flexible working arrangements
+
+- Well-being support and career growth opportunities
+
+Our impact
+
+2.5 million first-time smartphone users connected
+
+70% of customers use their M-KOPA product to generate income, supported by 35,000 agents
+
+More than 2 million tonnes of CO avoided
+
+Ready to find and fix the flaws that protect real-world financial inclusion? Apply now!
+
+WHY M-KOPA?
+
+At M-KOPA, we empower our people to own their careers through diverse development programs, coaching partnerships, and on-the-job training. We support individual journeys with family-friendly policies, prioritize well-being, and embrace flexibility.
+
+Join us in shaping the future of M-KOPA as we grow together. Explore more at m-kopa.com http://m-kopa.com.
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/369018b8-cf9c-49c7-95f1-1d414482ba57/B13.png]
+
+Recognized four times by the Financial Times as one Africa's fastest growing companies (2022, 2023, 2024, 2025 and 2026), named on CNBC's World’s Top Fintech Companies 2025 & 2026 and by TIME100 Most influential companies in the world 2023 and 2024 , we've served over 10 million customers, unlocking $2 billion in cumulative credit for the everyday earners across Africa, in addition to over 10,000 e-bikes financed in Kenya.
+
+[https://app.ashbyhq.com/api/images/user-content/1d985516-2a99-43c0-b591-957f5adaceb9/481f6724-8375-4f39-b514-fbe00b8fc3b5/B13.png]
+
+Important Notice
+
+M-KOPA is an equal opportunity and affirmative action employer committed to assembling a diverse, broadly trained staff. Women, minorities, and people with disabilities are strongly encouraged to apply.
+
+M-KOPA explicitly prohibits the use of Forced or Child Labour and respects the rights of its employees to agree to terms and conditions of employment voluntarily, without coercion, and freely terminate their employment on appropriate notice. M-KOPA shall ensure that its Employees are of legal working age and shall comply with local laws for youth employment or student work, such as internships or apprenticeships.
+
+M-KOPA does not collect/charge any money as a pre-employment or post-employment requirement. This means that we never ask for ‘recruitment fees’, ‘processing fees’, ‘interview fees’, or any other kind of money in exchange for offer letters or interviews at any time during the hiring process.
+
+Applications for this position will be reviewed on a rolling basis. Shortlisting and interviews will take place at any stage during the recruitment process. We reserve the right to close the vacancy early if a suitable candidate is selected before the advertised closing date.
+
+If your application is successful M-KOPA undertakes pre-employment background checks as part of its recruitment process, these include; criminal records, identification verification, academic qualifications, employment dates and employer references.<p><strong>How to apply</strong><br><a href=""https://jobs.ashbyhq.com/M-KOPA/83708c97-d511-4174-9960-e679a527df71/application"">Open the application page</a></p>",https://jobs.ashbyhq.com/M-KOPA/83708c97-d511-4174-9960-e679a527df71/application,,M-KOPA,,,,,,,,https://jobs.ashbyhq.com/M-KOPA/83708c97-d511-4174-9960-e679a527df71,,
 Sales Specialist: Lagos,,,,"Lagos, Nigeria",,2026-12-09,,"Do you have experience driving millions of dollars in revenue through partnerships, fundraising, sales, or business development initiatives? Are you comfortable identifying opportunities, building pipelines, and closing deals that contribute directly to organisational growth? Are you a strong relationship builder with the ability to engage corporate organisations, government stakeholders, and ecosystem partners to unlock commercial and strategic opportunities? Are you data-driven and target-oriented, able to track pipeline performance, conversion rates, and revenue outcomes while continuously improving your approach? Do you have experience selling training, education, or talent solutions or working on initiatives that connect talent to opportunity at scale? Are you excited by the opportunity to help scale one of Africa’s leading tech talent organisations, driving partnerships, corporate training, and revenue growth across Nigeria? If so, this might just be the role for you.
 
 About ALX Africa
@@ -28165,34 +28278,3 @@ Risk Awareness
 HSE Compliance
 
 Interested and qualified candidates should forward their CV to: njzcinternational@gmail.com using the position as subject of email.<p><strong>How to apply</strong><br><a href=""mailto:njzcinternational@gmail.com"">Email your application</a></p>",njzcinternational@gmail.com,,,,,,,,,,https://www.myjobmag.com/job/crane-operator-sinoma-njzc-international-construction-ltd,2027-03-14,
-Excavator Operator,"Full Time , Onsite","Others , Vocational",3 - 5 years,Lagos,"Driving , Engineering / Technical","Posted: Dec 15, 2026",Expires: 2027-03-14,"Job Summary:
-
-We are seeking a skilled, safety-conscious Excavator Operator to perform earthmoving, trenching, grading, and site-preparation tasks for our pipeline and civil construction projects. The ideal candidate will operate heavy machinery with high precision, ensuring that all excavation activities are carried out safely.
-
-Responsibilities:
-
-Operate hydraulic excavators to perform trenching for pipeline laying, backfilling, grading, and general earthmoving activities.
-
-Conduct mandatory pre-start and post-operation equipment inspections (checking tracks, hydraulic lines, buckets, fluid levels, and safety controls) and report defects promptly.
-
-Study site drawings, grade stakes, and alignment markers to ensure accurate depth, width, and slope during excavation.
-
-Work carefully around existing underground utilities (such as cables, water lines, or existing pipelines) using safe digging protocols.
-
-Coordinate smoothly with site supervisors, pipelaying crews, and laborers to maintain workflow efficiency.
-
-Maintain cleanliness and basic upkeep of the machine, recording daily operating hours and maintenance notes.
-
-Requirements:
-
-Valid Heavy-Duty Operator’s License/Certification for earthmoving equipment.
-
-Minimum of 3-5 years of professional experience operating excavators, preferably within pipeline construction, civil engineering, or heavy construction environments.
-
-Good working knowledge of trenching safety, soil stability, grading, and blind-spot hazard awareness.
-
-Strong focus on site safety, caution, and operational discipline.
-
-Good physical stamina and alertness required for long hours on site.
-
-Interested and qualified candidates should forward their CV to: njzcinternational@gmail.com using the position as subject of email.<p><strong>How to apply</strong><br><a href=""mailto:njzcinternational@gmail.com"">Email your application</a></p>",njzcinternational@gmail.com,,,,,,,,,,https://www.myjobmag.com/job/excavator-operator-sinoma-njzc-international-construction-ltd,2027-03-14,
