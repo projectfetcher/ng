@@ -1,4 +1,95 @@
 Job Title,Job Type,Job Qualifications,Job Experience,Job Location,Job Field,Date Posted,Deadline,Job Description,Application,Company URL,Company Name,Company Logo,Company Industry,Company Founded,Company Type,Company Website,Company Address,Company Details,Job URL,Estimated Deadline,Salary Range
+Intune and SCCM Administrator,Full Time,BA/BSc/HND,,Lagos,ICT / Computer,"Posted: Dec 31, 2026",2027-01-15,"Reports to: Windows Enterprise Team Lead
+
+About the Role
+
+Vennote Technologies is hiring an Intune and SCCM Administrator to support a telecommunications client with enterprise-scale infrastructure.
+
+You will keep the client’s Windows devices patched, secure and compliant across two environments: on-premises servers and workstations through SCCM (Microsoft Configuration Manager), and cloud-managed devices through Microsoft Intune.
+
+This is a hands-on role. You will own the monthly patch cycle from planning and pilot testing through deployment, troubleshooting and compliance reporting. You will also be responsible for packaging applications and pushing them to endpoints.
+
+What You Will Do
+
+On-premises patching with SCCM:
+
+Plan and deploy monthly Windows, Microsoft 365 Apps and third-party updates to servers and workstations.
+
+Build and maintain software update groups, automatic deployment rules, device collections and maintenance windows.
+
+Administer the SCCM environment, including the site server, distribution points, software update points, boundary groups and client health.
+
+Maintain operating system images and task sequences.
+
+Cloud patching with Intune:
+
+Configure and manage update rings, feature updates, quality updates and driver updates, using Windows Autopatch where licensed.
+
+Manage device enrolment, Windows Autopilot, configuration profiles, compliance policies and endpoint security policies.
+
+Monitor update rollouts and resolve failed or stalled installations on cloud-managed devices.
+
+Support co-management and move suitable workloads from SCCM to Intune.
+
+Application deployment to endpoints:
+
+Package, test and push applications to endpoints through SCCM and Intune, including MSI, Win32, Microsoft Store and Microsoft 365 apps.
+
+Set detection rules, dependencies, supersedence and required or self-service availability for each application.
+
+Roll out applications in phases, track installation success and fix failed installs.
+
+Manage application upgrades and removals, and keep the application catalogue current.
+
+Compliance, support and improvement:
+
+Track patch compliance, investigate failed deployments and bring non-compliant devices back in line.
+
+Work with the security team to prioritise and fix vulnerabilities, including emergency and zero-day patches.
+
+Test updates with pilot groups, follow change management and keep rollback plans ready.
+
+Automate routine tasks and reports with PowerShell.
+
+Resolve escalated endpoint and patching incidents, and keep procedures and technical documentation current.
+
+What We Need
+
+5 to 7 years of Windows administration experience, covering both Windows Server and Windows client operating systems.
+
+Strong hands-on experience patching on-premises infrastructure with SCCM, from deployment design to troubleshooting.
+
+Strong hands-on experience patching cloud-managed devices with Intune, including update rings and compliance policies.
+
+Proven experience packaging and deploying applications to endpoints with both SCCM and Intune.
+
+Experience supporting Windows infrastructure in a large enterprise environment.
+
+Working knowledge of Active Directory, Group Policy, Microsoft Entra ID, DNS and DHCP.
+
+Experience with WSUS and with diagnosing update failures from SCCM, Intune and Windows Update logs.
+
+Ability to write and maintain PowerShell scripts for automation and reporting.
+
+Understanding of change management, maintenance windows and vulnerability remediation.
+
+Clear communication with technical teams and business users.
+
+Nice to have:
+
+Microsoft 365 Certified: Endpoint Administrator Associate, or an equivalent certification.
+
+Experience in the telecommunications sector, or another industry where service uptime is critical.
+
+Experience with co-management, cloud management gateway or an SCCM to Intune migration.
+
+Experience with Microsoft Defender for Endpoint, or vulnerability tools such as Qualys or Tenable.
+
+Experience building reports with SQL Server Reporting Services, Power BI or KQL.
+
+Familiarity with ITIL practices and a service management tool such as ServiceNow.
+
+Interested and qualified candidates should send their CV to: udeaku.ubu@vennote.com<p><strong>How to apply</strong><br><a href=""mailto:udeaku.ubu@vennote.com"">Email your application</a></p>",udeaku.ubu@vennote.com,,,,,,,,,,https://www.myjobmag.com/job/intune-and-sccm-administrator-vennote-technologies-limited,2027-03-30,
 Medical Physics Intern,Full Time,MBA/MSc/MA,0 - 2 years,Lagos,"Graduate Jobs , Internships , Medical / Healthcare","Posted: Dec 31, 2026",2027-01-11,"Role Description
 
 Medserve -LUTH Cancer Centre is currently recruiting Medical Physics Interns to work at our Lagos State facility. As an intern, you will be working on-site at our cancer treatment facility. The ideal candidate will be expected to work with the Medical Physics team and participate in various activities relating to radiation treatment, radiological protection, imaging, and healthcare technology management.
@@ -29037,71 +29128,3 @@ Strong analytical, organisational, and problem-solving skills.
 High level of integrity, accuracy, and attention to detail.
 
 Interested and qualified candidates should forward their CV to: hr@lendha.com using the position as subject of email.<p><strong>How to apply</strong><br><a href=""mailto:hr@lendha.com"">Email your application</a></p>",hr@lendha.com,,,,,,,,,,https://www.myjobmag.com/job/finance-officer-lendha-8,2027-03-16,"200,000 - 300,000/month"
-"Business Development Officer (French-Speaking) 
-
- 
-
- 
- Marketing Specialist",Full Time,BA/BSc/HND,1 - 4 years,Abuja,Sales and Business Development,"Posted: Dec 17, 2026",Expires: 2027-03-16,"Job Summary
-
-The Business Development Officer (BDO) is responsible for identifying and developing both new and existing business opportunities. The BDO will collaborate with Business Development team to expand the client base, increase market share and secure contracts with federal and state governments, private organizations and high-net-worth individuals. He will also stay updated with industry trends and maintain strong relationships with key clients and partners. The role requires the ability to communicate fluently in French to support engagement with international clients and business partners. Knowledge of Spanish is an added advantage.
-
-KEY RESPONSIBILITIES
-
-Conduct in-depth market research and competitor analysis to identify industry trends, market needs and potential growth opportunities.
-
-Develop and implement a strategic business development plan to drive growth and increase market presence.
-
-Identify and pursue new business opportunities, partnerships, and market segments.
-
-Communicate and build relationships with French-speaking clients and international business partners; support business engagements in French where required.
-
-Maintain accurate records of sales activities, client interactions, and business opportunities.
-
-Analyse competitor offerings, market pricing and customer preferences to position the company competitively.
-
-Identify and pursue new sales opportunities in government defence contracts, private security firms and international markets.
-
-Build and maintain strong relationships with corporate clients, government agencies, fleet operators, distributors, and key stakeholders.
-
-Represent the company at industry trade shows, conferences, and networking events to promote the brand and explore potential business opportunities.
-
-Prepare and deliver compelling business proposals, presentations, and sales pitches.
-
-Monitor customer feedback and market developments to support product improvement initiatives.
-
-Ensure proper contract execution and fulfilment of obligations as per the agreed terms.
-
-Maintain accurate records of sales activities, client interactions, and business opportunities.
-
-Qualifications and Requirements
-
-Bachelor\'s Degree or HND in Business Administration, Marketing, Economics, Sales, Management, or a related field.
-
-1–4 years\' experience in Business Development, Sales, Marketing, or Client Relationship Management.
-
-Fluency in French is compulsory.
-
-Ability to speak Spanish is an added advantage.
-
-Experience in the automotive, manufacturing, engineering, or related industry is an added advantage.
-
-Strong negotiation, communication, and presentation skills.
-
-Excellent interpersonal and relationship management abilities.
-
-Ability to achieve sales targets and drive business growth.
-
-Strong analytical and market research skills.
-
-Proficiency in Microsoft Office Suite (Word, Excel, PowerPoint, Outlook).
-
-Ability to work independently and as part of a team.
-
-Knowledge of the Abuja business environment and surrounding regions is an advantage.
-
-Salary Expectation: N250,000 TO N350,000 MONTHLY
-
-go to method of application
-
-Interested and qualified candidates should forward their CV to: hrabuja@proforcedefence.com using the position as subject of email.<p><strong>How to apply</strong><br><a href=""mailto:hrabuja@proforcedefence.com"">Email your application</a></p>",hrabuja@proforcedefence.com,,,,,,,,,,https://www.myjobmag.com/jobs/job-opportunities-at-proforce-industries-limited-1,2027-03-16,
